@@ -14,3 +14,9 @@ HTML, CSS, and ES Module JavaScript frontend for **FINDORA – Smart Lost & Foun
 ```bash
 npx serve .
 ```
+
+
+## Roles
+- **User**: Report lost/found items, search listings, submit & track claims
+- **Moderator**: Review descriptions, flag duplicates, coordinate handovers
+- **Admin**: Verify ownership clues, manage users/reports, mark items Returned
