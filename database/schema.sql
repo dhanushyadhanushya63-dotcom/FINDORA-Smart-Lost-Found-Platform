@@ -21,3 +21,10 @@ CREATE TABLE IF NOT EXISTS users (
     active BOOLEAN NOT NULL DEFAULT TRUE,
     joined_at DATE NOT NULL
 ) ENGINE=InnoDB;
+
+-- 2. categories: ID card, keys, bag, phone, wallet, electronics, documents, accessories
+CREATE TABLE IF NOT EXISTS categories (
+    id VARCHAR(40) PRIMARY KEY,
+    name VARCHAR(80) NOT NULL UNIQUE,
+    icon VARCHAR(40) NOT NULL DEFAULT 'package'
+) ENGINE=InnoDB;
