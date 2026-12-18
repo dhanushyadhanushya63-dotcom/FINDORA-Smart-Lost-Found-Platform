@@ -638,3 +638,6 @@ window.addEventListener('findora:data-synced', renderDashboard);
 
 renderDashboard();
 initStore().then(renderDashboard);
+
+
+// Handles User, Moderator, and Admin views with live status dropdowns.
