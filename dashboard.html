@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Dashboards – FINDORA</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <h1 id="dash-title">Platform Dashboard</h1>
+            <p id="dash-subtitle">Track reports, verify ownership claims, and manage safe handovers.</p>
+          </div>
+          <div class="segmented-tabs" id="dashboard-role-tabs">
+            <button type="button" class="seg-tab" data-view="user">User View</button>
+            <button type="button" class="seg-tab" data-view="moderator">Moderator Desk</button>
+            <button type="button" class="seg-tab" data-view="admin">Admin Console</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="dashboard-root">
+        <!-- Populated by dashboard.js -->
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>
