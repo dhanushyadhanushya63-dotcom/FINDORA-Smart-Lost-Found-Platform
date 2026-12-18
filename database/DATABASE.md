@@ -26,3 +26,6 @@ erDiagram
 SOURCE database/schema.sql;
 SOURCE database/seed.sql;
 ```
+
+## Status Lifecycle
+`Reported` -> `Possible Match` -> `Claim Pending` -> `Verified` -> `Returned`
