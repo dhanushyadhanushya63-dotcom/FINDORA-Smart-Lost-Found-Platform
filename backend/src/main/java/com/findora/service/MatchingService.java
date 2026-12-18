@@ -113,3 +113,5 @@ public class MatchingService {
         return tokens;
     }
 }
+
+// Scoring: Category (45) + Venue (20) + Keywords (up to 30) + Date <= 48h (10)
