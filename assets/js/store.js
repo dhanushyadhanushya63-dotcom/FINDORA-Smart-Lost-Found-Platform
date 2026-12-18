@@ -679,3 +679,6 @@ export function getPlatformStats() {
     returnedCount: items.filter(i => i.status === 'Returned').length
   };
 }
+
+
+// Offline-first store automatically syncs with Spring Boot API when available.
