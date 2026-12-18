@@ -20,3 +20,9 @@ erDiagram
   USERS ||--o{ CLAIMS : submits
   USERS ||--o{ NOTIFICATIONS : receives
 ```
+
+## Setup Commands
+```sql
+SOURCE database/schema.sql;
+SOURCE database/seed.sql;
+```
