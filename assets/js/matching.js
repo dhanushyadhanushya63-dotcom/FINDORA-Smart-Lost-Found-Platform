@@ -96,3 +96,6 @@ export function findAllSuggestedPairs(allItems, threshold = 55) {
 
   return pairs.sort((a, b) => b.score - a.score);
 }
+
+
+// Scoring breakdown: Category (45) + Venue (20) + Keywords (up to 30) + Date <= 48h (10)
