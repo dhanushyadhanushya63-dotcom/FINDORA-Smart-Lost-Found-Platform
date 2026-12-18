@@ -175,3 +175,6 @@ window.addEventListener('findora:session-changed', init);
 window.addEventListener('findora:data-synced', init);
 init();
 initStore().then(init);
+
+
+// Runs findMatchesForItem immediately after publishing a new report.
