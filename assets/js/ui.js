@@ -384,3 +384,6 @@ export function openItemModal(item, onClaimSuccess) {
     }
   });
 }
+
+
+// Privacy check: privateVerificationHint is excluded from public item cards and modal.
