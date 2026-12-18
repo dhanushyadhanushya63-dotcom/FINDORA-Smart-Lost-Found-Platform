@@ -66,3 +66,18 @@ INSERT IGNORE INTO items (
    '6.5-inch dark blue smartphone in a transparent case. Battery was around 15% when misplaced.',
    'Lock screen wallpaper shows mountain sunset; IMEI last 4 digits 8831.',
    'usr-1', 'Dhanushya', 'd***@campus.edu', 'Reported', FALSE, NULL, '', '2026-12-17 20:15:00');
+
+INSERT IGNORE INTO claims (
+  id, item_id, claimant_id, claimant_name, proof_summary, contact_info,
+  status, escalated, moderator_note, admin_decision_note, created_at
+) VALUES
+  ('CLM-501', 'ITM-1003', 'usr-1', 'Dhanushya',
+   'The black bike fob is for a Yamaha FZ and the brass tag has initials D.R. engraved on the back.',
+   'dhanushya@campus.edu', 'Claim Pending', FALSE,
+   'Description aligns closely; awaiting Admin sign-off.', '', '2026-12-17 10:30:00'),
+
+  ('CLM-502', 'ITM-1005', 'usr-1', 'Dhanushya',
+   'Contains HDFC debit card ending 3914 and a metro smart card with blue sticker.',
+   'dhanushya@campus.edu', 'Verified', FALSE,
+   'Verified details with security desk.',
+   'Approved for pickup at Tower B Reception with photo ID.', '2026-12-15 11:20:00');
