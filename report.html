@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Lost or Found Item – FINDORA</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <h1>Report a Lost or Found Item</h1>
+            <p>Post accurate details while keeping sensitive verification clues private for safe ownership checks.</p>
+          </div>
+          <div class="segmented-tabs" id="report-type-tabs">
+            <button type="button" class="seg-tab active-lost" data-type="LOST">Report Lost</button>
+            <button type="button" class="seg-tab" data-type="FOUND">Report Found</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container report-layout">
+        <!-- Form Column -->
+        <div class="card">
+          <div class="card-body">
+            <div id="match-result-banner" style="display:none;margin-bottom:18px;"></div>
+
+            <form id="report-item-form" style="display:flex;flex-direction:column;gap:16px;">
+              <div class="form-group">
+                <label class="form-label" for="item-title">
+                  Item Title *
+                  <span class="form-hint">Keep it clear &amp; searchable</span>
+                </label>
+                <input id="item-title" type="text" class="form-control" required placeholder="e.g., College Student ID Card (Blue Lanyard)">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="item-category">Category *</label>
+                  <select id="item-category" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="item-venue">Space / Venue Type *</label>
+                  <select id="item-venue" class="form-control" required></select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="item-location">Specific Spot / Landmark *</label>
+                  <input id="item-location" type="text" class="form-control" required placeholder="e.g., Central Library – 2nd Floor">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="item-date" id="date-label">Date Lost *</label>
+                  <input id="item-date" type="date" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="item-desc">
+                  Public Description *
+                  <span class="form-hint">Visible on public listings (avoid full ID numbers or phone numbers)</span>
+                </label>
+                <textarea id="item-desc" class="form-control" required placeholder="Describe color, brand, lanyard, case, or where it was seen..."></textarea>
+              </div>
+
+              <div class="privacy-field-box">
+                <div class="form-group">
+                  <label class="form-label" for="item-secret">
+                    Private Ownership Verification Clue *
+                    <span class="badge badge-possible-match">Hidden from Public</span>
+                  </label>
+                  <textarea id="item-secret" class="form-control" style="min-height:74px;" required placeholder="e.g., Roll No ends in 4092; tiny scratch on back; red sticker inside cover..."></textarea>
+                  <span class="form-hint">Only Admins &amp; Moderators use this clue to verify claims before approving handover.</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="handover-group" style="display:none;">
+                <label class="form-label" for="item-handover">
+                  Safe Handover Counter / Security Desk
+                  <span class="form-hint">Recommended for found items</span>
+                </label>
+                <input id="item-handover" type="text" class="form-control" placeholder="e.g., Main Block Helpdesk or Mall Customer Care">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Item Photo (Optional)</label>
+                <label class="upload-dropzone" for="item-image-input">
+                  <input id="item-image-input" type="file" accept="image/*" class="sr-only">
+                  <div id="upload-label-text" style="font-size:0.88rem;color:var(--ink-secondary);">
+                    <strong>Click to attach an image</strong> (PNG, JPG) — stored locally in preview mode
+                  </div>
+                </label>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:12px;padding-top:6px;">
+                <a href="browse.html" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-lost btn-lg" id="submit-report-btn">Publish Lost Report</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Live Preview Column -->
+        <aside style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="font-size:1rem;">Live Public Listing Preview</h3>
+                <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">Privacy Checked</span>
+              </div>
+              <div id="live-card-preview"></div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-privacy">
+            <div>
+              <strong>Why Private Clues Matter:</strong> Public listings intentionally omit sensitive identifiers and your full email. Claimants must prove ownership during Step 04.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/report.js"></script>
+</body>
+</html>
