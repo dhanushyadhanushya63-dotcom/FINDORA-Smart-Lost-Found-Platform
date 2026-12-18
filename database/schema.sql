@@ -55,3 +55,13 @@ CREATE TABLE IF NOT EXISTS items (
 
 CREATE INDEX idx_items_type_status ON items(type, status);
 CREATE INDEX idx_items_category ON items(category_id);
+
+-- 4. item_images: image paths and references
+CREATE TABLE IF NOT EXISTS item_images (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    item_id VARCHAR(32) NOT NULL,
+    image_url LONGTEXT NOT NULL,
+    is_primary BOOLEAN NOT NULL DEFAULT TRUE,
+    uploaded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_images_item FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
