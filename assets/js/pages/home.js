@@ -78,3 +78,6 @@ window.addEventListener('findora:session-changed', renderHome);
 window.addEventListener('findora:data-synced', renderHome);
 renderHome();
 initStore().then(renderHome);
+
+
+// Re-renders automatically when session role or backend sync state updates.
