@@ -84,3 +84,15 @@ CREATE TABLE IF NOT EXISTS claims (
 ) ENGINE=InnoDB;
 
 CREATE INDEX idx_claims_item ON claims(item_id);
+
+-- 6. notifications: status and update messages
+CREATE TABLE IF NOT EXISTS notifications (
+    id VARCHAR(32) PRIMARY KEY,
+    user_id VARCHAR(32) NOT NULL,
+    title VARCHAR(180) NOT NULL,
+    message TEXT NOT NULL,
+    type VARCHAR(32) NOT NULL DEFAULT 'info',
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_notif_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
