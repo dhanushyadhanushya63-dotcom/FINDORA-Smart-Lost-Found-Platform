@@ -65,3 +65,22 @@ CREATE TABLE IF NOT EXISTS item_images (
     uploaded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_images_item FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- 5. claims: ownership claim requests & verification notes
+CREATE TABLE IF NOT EXISTS claims (
+    id VARCHAR(32) PRIMARY KEY,
+    item_id VARCHAR(32) NOT NULL,
+    claimant_id VARCHAR(32) NOT NULL,
+    claimant_name VARCHAR(120) NOT NULL,
+    proof_summary TEXT NOT NULL,
+    contact_info VARCHAR(160) NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'Claim Pending',
+    escalated BOOLEAN NOT NULL DEFAULT FALSE,
+    moderator_note TEXT NULL,
+    admin_decision_note TEXT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_claims_item FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE,
+    CONSTRAINT fk_claims_claimant FOREIGN KEY (claimant_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_claims_item ON claims(item_id);
