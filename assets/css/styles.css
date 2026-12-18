@@ -1492,3 +1492,12 @@ textarea.form-control {
   outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
+
+
+.notif-list::-webkit-scrollbar {
+  width: 6px;
+}
+.notif-list::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 999px;
+}
