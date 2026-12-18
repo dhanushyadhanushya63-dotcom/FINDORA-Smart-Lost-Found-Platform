@@ -1,6 +1,5 @@
-# Exclude backend, database, and API testing folders — frontend-only repository
+# Exclude backend and postman folders — frontend & database tracked
 backend/
-database/
 postman/
 README.md
 .DS_Store
