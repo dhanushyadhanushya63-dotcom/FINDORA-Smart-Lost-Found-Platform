@@ -28,3 +28,30 @@ CREATE TABLE IF NOT EXISTS categories (
     name VARCHAR(80) NOT NULL UNIQUE,
     icon VARCHAR(40) NOT NULL DEFAULT 'package'
 ) ENGINE=InnoDB;
+
+-- 3. items: lost / found item information & status lifecycle
+CREATE TABLE IF NOT EXISTS items (
+    id VARCHAR(32) PRIMARY KEY,
+    type ENUM('LOST', 'FOUND') NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    category_id VARCHAR(40) NOT NULL,
+    category_name VARCHAR(80) NOT NULL,
+    venue_type VARCHAR(60) NOT NULL,
+    location VARCHAR(220) NOT NULL,
+    date_occurred DATE NOT NULL,
+    description TEXT NOT NULL,
+    private_verification_hint TEXT NOT NULL,
+    reporter_id VARCHAR(32) NOT NULL,
+    reporter_name VARCHAR(120) NOT NULL,
+    contact_masked VARCHAR(160) NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'Reported',
+    flagged BOOLEAN NOT NULL DEFAULT FALSE,
+    duplicate_of VARCHAR(64) NULL,
+    handover_spot VARCHAR(180) NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_items_category FOREIGN KEY (category_id) REFERENCES categories(id),
+    CONSTRAINT fk_items_reporter FOREIGN KEY (reporter_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_items_type_status ON items(type, status);
+CREATE INDEX idx_items_category ON items(category_id);
