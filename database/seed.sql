@@ -81,3 +81,14 @@ INSERT IGNORE INTO claims (
    'dhanushya@campus.edu', 'Verified', FALSE,
    'Verified details with security desk.',
    'Approved for pickup at Tower B Reception with photo ID.', '2026-12-15 11:20:00');
+
+INSERT IGNORE INTO notifications (id, user_id, title, message, type, is_read, created_at) VALUES
+  ('NTF-1', 'usr-1', 'Possible Match Found!',
+   'Your lost "College Student ID Card" has a potential match: ITM-1002 (Found at Library Courtyard).',
+   'match', FALSE, '2026-12-17 19:10:00'),
+  ('NTF-2', 'usr-1', 'Claim Verified for Pickup',
+   'Admin verified your claim CLM-502 for Tan Leather Bi-fold Wallet. Ready at Tower B Reception.',
+   'verified', FALSE, '2026-12-16 09:00:00'),
+  ('NTF-3', 'adm-1', 'New Claim Request Pending Review',
+   'Claim CLM-501 submitted for Silver Keychain (ITM-1003). Review ownership proof.',
+   'claim', FALSE, '2026-12-17 10:35:00');
