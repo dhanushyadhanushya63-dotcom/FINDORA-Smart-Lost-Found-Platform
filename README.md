@@ -28,3 +28,6 @@ A centralized full-stack web platform connecting people who have lost belongings
 - **Dhanushya** (`user`): `dhanushya@campus.edu`
 - **Ariprakash** (`moderator`): `ariprakash.mod@findora.org`
 - **Thavimathi JP** (`admin`): `thavi.admin@findora.org`
+
+## API Verification
+Import `postman/FINDORA.postman_collection.json` into Postman to test all endpoints against `http://localhost:8080/api`.
