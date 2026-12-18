@@ -1,6 +1,6 @@
-# Exclude backend and postman folders — frontend & database tracked
-backend/
-postman/
-README.md
+# Build & OS artifacts
+backend/target/
+.idea/
+*.iml
 .DS_Store
 Thumbs.db
