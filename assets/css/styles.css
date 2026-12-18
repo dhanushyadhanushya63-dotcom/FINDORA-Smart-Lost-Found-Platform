@@ -1501,3 +1501,8 @@ textarea.form-control {
   background: var(--border-medium);
   border-radius: 999px;
 }
+
+
+@media print {
+  .site-header, .site-footer, .btn { display: none !important; }
+}
