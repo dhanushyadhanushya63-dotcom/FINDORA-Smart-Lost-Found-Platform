@@ -9,3 +9,14 @@ Core MySQL 8.x schema for **FINDORA – Smart Lost & Found Platform**.
 4. `item_images`
 5. `claims`
 6. `notifications`
+
+## Entity Relationships
+```mermaid
+erDiagram
+  USERS ||--o{ ITEMS : reports
+  CATEGORIES ||--o{ ITEMS : classifies
+  ITEMS ||--o{ ITEM_IMAGES : has
+  ITEMS ||--o{ CLAIMS : receives
+  USERS ||--o{ CLAIMS : submits
+  USERS ||--o{ NOTIFICATIONS : receives
+```
