@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "FINDORA – Smart Lost & Found REST API",
+    "description": "Postman collection for testing FINDORA Java Spring Boot + MySQL REST APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Health & Bootstrap",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Bootstrap State",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bootstrap" }
+        }
+      ]
+    },
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "Login (User / Moderator / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dhanushya@campus.edu\",\n  \"password\": \"demo1234\",\n  \"expectedRole\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Register Account",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Karthik\",\n  \"email\": \"karthik@campus.edu\",\n  \"phone\": \"+91 98765 11223\",\n  \"organization\": \"Metro Engineering College\",\n  \"password\": \"demo1234\",\n  \"role\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users" }
+        }
+      ]
+    },
+    {
+      "name": "Items & Smart Matching",
+      "item": [
+        {
+          "name": "Get All Items",
+          "request": { "method": "GET", "url": "{{baseUrl}}/items" }
+        },
+        {
+          "name": "Get Smart Matches",
+          "request": { "method": "GET", "url": "{{baseUrl}}/items/matches" }
+        },
+        {
+          "name": "Create Lost / Found Report",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"FOUND\",\n  \"title\": \"Black Dell Laptop Backpack\",\n  \"category\": \"Bag\",\n  \"venueType\": \"Station\",\n  \"location\": \"Central Metro Station – Platform 2\",\n  \"dateOccurred\": \"2026-12-18\",\n  \"description\": \"Found matte black Dell backpack with charger and steel bottle.\",\n  \"privateVerificationHint\": \"Red USB drive inside front pocket\",\n  \"handoverSpot\": \"Station Security Desk\",\n  \"reporterId\": \"mod-1\"\n}"
+            },
+            "url": "{{baseUrl}}/items"
+          }
+        },
+        {
+          "name": "Update Item Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Verified\",\n  \"handoverSpot\": \"Main Block Helpdesk\"\n}"
+            },
+            "url": "{{baseUrl}}/items/ITM-1001/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Claims & Notifications",
+      "item": [
+        {
+          "name": "Get All Claims",
+          "request": { "method": "GET", "url": "{{baseUrl}}/claims" }
+        },
+        {
+          "name": "Submit Ownership Claim",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"ITM-1002\",\n  \"claimantId\": \"usr-1\",\n  \"proofSummary\": \"Roll number ends with 4092, photo with spectacles.\",\n  \"contactInfo\": \"dhanushya@campus.edu\"\n}"
+            },
+            "url": "{{baseUrl}}/claims"
+          }
+        },
+        {
+          "name": "Admin Review / Mark Returned",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Returned\",\n  \"adminDecisionNote\": \"Verified ID and handed over at helpdesk.\",\n  \"markReturned\": true\n}"
+            },
+            "url": "{{baseUrl}}/claims/CLM-501/review"
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications" }
+        }
+      ]
+    }
+  ]
+}
