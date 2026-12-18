@@ -1,0 +1,23 @@
+-- ============================================================================
+-- FINDORA – Smart Lost & Found Platform
+-- MySQL 8.x Database Schema (6 Core Tables from Project Blueprint)
+-- ============================================================================
+
+CREATE DATABASE IF NOT EXISTS findora_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE findora_db;
+
+-- 1. users: account and contact details (User, Moderator, Admin)
+CREATE TABLE IF NOT EXISTS users (
+    id VARCHAR(32) PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(160) NOT NULL UNIQUE,
+    phone VARCHAR(32) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('user', 'moderator', 'admin') NOT NULL DEFAULT 'user',
+    organization VARCHAR(160) NOT NULL DEFAULT 'Community Member',
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    joined_at DATE NOT NULL
+) ENGINE=InnoDB;
