@@ -155,3 +155,6 @@ window.addEventListener('findora:data-synced', renderBrowse);
 populateFilterOptions();
 renderBrowse();
 initStore().then(renderBrowse);
+
+
+// Supports ?q= and ?matches=1 query parameters from the home search bar.
