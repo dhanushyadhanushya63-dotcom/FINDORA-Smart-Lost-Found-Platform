@@ -146,3 +146,6 @@ window.addEventListener('findora:session-changed', renderAuthPage);
 window.addEventListener('findora:data-synced', renderAuthPage);
 renderAuthPage();
 initStore().then(renderAuthPage);
+
+
+// Validates role selection against Dhanushya (user), Ariprakash (moderator), and Thavi (admin).
